@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="HalloWinUI.Views.BonbonsMaisonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:HalloWinUI.ViewModels"
+    mc:Ignorable="d">
+
+    <!--  Q10 : page des bonbons d'une maison. 16 : entre le bord de la page et son contenu ; 12 : entre les zones  -->
+    <Grid Padding="16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            AutomationProperties.HeadingLevel="Level1"
+            FontSize="28"
+            FontWeight="SemiBold"
+            Text="{x:Bind ViewModel.TitrePage, Mode=OneWay}"
+            TextWrapping="Wrap" />
+
+        <!--  Q12 : la quantité totale se met à jour après chaque suppression  -->
+        <TextBlock
+            Grid.Row="1"
+            FontSize="14"
+            FontWeight="SemiBold"
+            Text="{x:Bind ViewModel.QuantiteTotaleTexte, Mode=OneWay}" />
+
+        <!--  Boutons : 8 entre les boutons  -->
+        <StackPanel
+            Grid.Row="2"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button
+                Click="btnAjouter_Click"
+                Content="Ajouter un bonbon"
+                Style="{StaticResource AccentButtonStyle}" />
+            <Button
+                Click="btnModifier_Click"
+                Content="Modifier"
+                IsEnabled="{x:Bind ViewModel.PeutModifierOuSupprimer, Mode=OneWay}" />
+            <Button
+                Click="btnSupprimer_Click"
+                Content="Supprimer"
+                IsEnabled="{x:Bind ViewModel.PeutModifierOuSupprimer, Mode=OneWay}" />
+        </StackPanel>
+
+        <Border
+            Grid.Row="3"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <ListView
+                AutomationProperties.Name="Bonbons de la maison"
+                ItemsSource="{x:Bind ViewModel.Bonbons, Mode=OneWay}"
+                SelectedItem="{x:Bind ViewModel.BonbonSelectionne, Mode=TwoWay}"
+                SelectionMode="Single">
+
+                <!--  En-têtes des colonnes  -->
+                <ListView.Header>
+                    <Grid
+                        Padding="16,12"
+                        BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1"
+                        ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            Grid.Column="0"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Nom" />
+                        <TextBlock
+                            Grid.Column="1"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Quantité" />
+                        <TextBlock
+                            Grid.Column="2"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Catégorie" />
+                    </Grid>
+                </ListView.Header>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:BonbonViewModel">
+                        <Grid Padding="0,8" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="{x:Bind Nom}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="{x:Bind Quantite}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="{x:Bind Categorie}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+    </Grid>
+</Page>

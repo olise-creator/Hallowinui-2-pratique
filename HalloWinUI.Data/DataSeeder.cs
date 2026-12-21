@@ -65,7 +65,28 @@ namespace HalloWinUI.Data
             _context.Enfants.AddRange(enfants);
             _context.SaveChanges();
 
-            // TODO: Seeding des bonbons (au moins 11 bonbons répartis sur 3 maisons, catégories variées)
+            // Seeding des bonbons : 12 bonbons répartis sur les 4 maisons, catégories variées
+            List<Bonbon> bonbons = new List<Bonbon>
+            {
+                new Bonbon { Nom = "Barre Mars", Quantite = 12, Categorie = CategorieBonbon.Chocolat, Maison = maisons[0] },
+                new Bonbon { Nom = "Sucettes à l'érable", Quantite = 20, Categorie = CategorieBonbon.Sucreries, Maison = maisons[0] },
+                new Bonbon { Nom = "Chips au ketchup", Quantite = 8, Categorie = CategorieBonbon.Chips, Maison = maisons[0] },
+
+                new Bonbon { Nom = "Kit Kat", Quantite = 15, Categorie = CategorieBonbon.Chocolat, Maison = maisons[1] },
+                new Bonbon { Nom = "Jujubes", Quantite = 30, Categorie = CategorieBonbon.Gommes, Maison = maisons[1] },
+                new Bonbon { Nom = "Bonbons à la menthe", Quantite = 25, Categorie = CategorieBonbon.BonbonsDurs, Maison = maisons[1] },
+
+                new Bonbon { Nom = "Oursons en gélatine", Quantite = 40, Categorie = CategorieBonbon.Gommes, Maison = maisons[2] },
+                new Bonbon { Nom = "Smarties", Quantite = 18, Categorie = CategorieBonbon.Chocolat, Maison = maisons[2] },
+                new Bonbon { Nom = "Tire Sainte-Catherine", Quantite = 10, Categorie = CategorieBonbon.Autre, Maison = maisons[2] },
+
+                new Bonbon { Nom = "Jolly Rancher", Quantite = 22, Categorie = CategorieBonbon.BonbonsDurs, Maison = maisons[3] },
+                new Bonbon { Nom = "Chips BBQ", Quantite = 6, Categorie = CategorieBonbon.Chips, Maison = maisons[3] },
+                new Bonbon { Nom = "Réglisse rouge", Quantite = 16, Categorie = CategorieBonbon.Sucreries, Maison = maisons[3] }
+            };
+
+            _context.Bonbons.AddRange(bonbons);
+            _context.SaveChanges();
 
             List<Visite> visites = new List<Visite>
             {

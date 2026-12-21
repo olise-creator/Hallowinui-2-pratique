@@ -72,7 +72,13 @@ namespace HalloWinUI.Data
                 .HasForeignKey(v => v.MaisonId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // TODO: Relation 1:N Maison – Bonbon (voir le diagramme entité-relation)
+            // Relation 1:N Maison – Bonbon
+            //      Cascade : supprimer une maison supprime aussi ses bonbons.
+            modelBuilder.Entity<Bonbon>()
+                .HasOne(b => b.Maison)
+                .WithMany(m => m.Bonbons)
+                .HasForeignKey(b => b.MaisonId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

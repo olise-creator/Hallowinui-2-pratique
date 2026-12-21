@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="HalloWinUI.Views.FormulaireBonbonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:HalloWinUI.ViewModels"
+    mc:Ignorable="d">
+
+    <!--  Q13 : formulaire d'ajout et de modification d'un bonbon  -->
+    <ScrollViewer>
+        <!--  16 : entre le bord de la page et son contenu ; 12 : entre les zones (champs)  -->
+        <StackPanel
+            MaxWidth="600"
+            Padding="16"
+            HorizontalAlignment="Left"
+            Spacing="12">
+
+            <TextBlock
+                AutomationProperties.HeadingLevel="Level1"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="{x:Bind ViewModel.TitrePage, Mode=OneWay}" />
+
+            <!--  Nom  -->
+            <StackPanel>
+                <TextBox
+                    Header="Nom du bonbon"
+                    MaxLength="50"
+                    PlaceholderText="Ex. : Oursons en gélatine"
+                    Text="{x:Bind ViewModel.BonbonEdit.Nom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <!--  Q14 : messages d'erreur sous le champ  -->
+                <ItemsView
+                    AutomationProperties.Name="Erreurs du nom"
+                    Foreground="{StaticResource CouleurErreurBrush}"
+                    ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Nom'), Mode=OneWay}">
+                    <ItemsView.Resources>
+                        <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                    </ItemsView.Resources>
+                </ItemsView>
+            </StackPanel>
+
+            <!--  Quantité : pas de Minimum/Maximum sur le NumberBox, sinon il corrige la valeur sans afficher d'erreur  -->
+            <StackPanel>
+                <NumberBox
+                    Header="Quantité"
+                    PlaceholderText="Entre 1 et 500"
+                    SpinButtonPlacementMode="Inline"
+                    Value="{x:Bind ViewModel.BonbonEdit.Quantite, Mode=TwoWay}" />
+                <ItemsView
+                    AutomationProperties.Name="Erreurs de la quantité"
+                    Foreground="{StaticResource CouleurErreurBrush}"
+                    ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Quantite'), Mode=OneWay}">
+                    <ItemsView.Resources>
+                        <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                    </ItemsView.Resources>
+                </ItemsView>
+            </StackPanel>
+
+            <!--  Catégorie : ComboBox rempli avec les valeurs de l'enum CategorieBonbon  -->
+            <ComboBox
+                Width="250"
+                Header="Catégorie"
+                ItemsSource="{x:Bind ViewModel.Categories}"
+                SelectedItem="{x:Bind ViewModel.BonbonEdit.Categorie, Mode=TwoWay}" />
+
+            <!--  Boutons : 8 entre les boutons  -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    Click="btnEnregistrer_Click"
+                    Content="Enregistrer"
+                    Style="{StaticResource AccentButtonStyle}" />
+                <Button Click="btnAnnuler_Click" Content="Annuler" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

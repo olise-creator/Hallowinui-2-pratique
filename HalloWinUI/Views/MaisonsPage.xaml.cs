@@ -21,7 +21,8 @@ namespace HalloWinUI.Views
         public MaisonsPage()
         {
             _context = new HalloWinUIDbContext();
-            ViewModel = new MainMaisonsViewModel(new MaisonDataProvider(_context));
+            // Les deux DataProviders partagent le même contexte (la même connexion à la base)
+            ViewModel = new MainMaisonsViewModel(new MaisonDataProvider(_context), new BonbonDataProvider(_context));
 
             InitializeComponent();
         }
@@ -52,7 +53,24 @@ namespace HalloWinUI.Views
                 return;
             }
 
-            // TODO: Confirmation de suppression
+            // Q7 : on demande une confirmation avant de supprimer
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = "Supprimer la maison",
+                Content = $"Voulez-vous vraiment supprimer la maison « {ViewModel.MaisonSelectionnee.Adresse} » ? Ses bonbons seront aussi supprimés.",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close,   // Annuler par défaut : on évite une suppression par erreur
+                XamlRoot = this.XamlRoot                     // Obligatoire en WinUI 3 pour afficher le dialogue
+            };
+
+            ContentDialogResult resultat = await dialogue.ShowAsync();
+
+            // On supprime seulement si l'utilisateur a cliqué sur « Supprimer » (bouton principal)
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ViewModel.SupprimerMaison();
+            }
         }
 
         private void chkSignaler_Click(object sender, RoutedEventArgs e)
@@ -69,6 +87,16 @@ namespace HalloWinUI.Views
             if (sender is Button bouton && bouton.DataContext is MaisonViewModel maison)
             {
                 Frame.Navigate(typeof(ModifierMaisonPage), maison);
+            }
+        }
+
+        private void btnVoirBonbons_Click(object sender, RoutedEventArgs e)
+        {
+            // Q10 : le bouton est dans la carte, son DataContext est la maison de cette carte.
+            //       On envoie la maison en paramètre à la page des bonbons.
+            if (sender is Button bouton && bouton.DataContext is MaisonViewModel maison)
+            {
+                Frame.Navigate(typeof(BonbonsMaisonPage), maison);
             }
         }
     }

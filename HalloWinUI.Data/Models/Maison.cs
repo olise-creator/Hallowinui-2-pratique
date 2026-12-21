@@ -8,7 +8,8 @@
         public string Ville { get; set; } = string.Empty;
         public bool EstSignalee { get; set; }
 
-        // TODO: Relation avec Bonbon (une maison propose plusieurs bonbons)
+        // Relation avec Bonbon (une maison propose plusieurs bonbons)
+        public List<Bonbon> Bonbons { get; set; } = new List<Bonbon>();
 
         // Relation N:M avec Enfant, via la classe d'association Visite
         public List<Visite> Visites { get; set; } = new List<Visite>();
